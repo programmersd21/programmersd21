@@ -18,9 +18,9 @@ const repositories = {
     stars: { x: "411.35", y: "1092", legacy: "M411.35 1092" },
     forks: { x: "488.35", y: "1092.2", legacy: "M488.35 1092.2" },
   },
-  mew: {
-    stars: { x: "925.77", y: "1092.2", legacy: "M925.77 1092.2" },
-    forks: { x: "998.75", y: "1092", legacy: "M998.75 1092" },
+  pixl: {
+    stars: { x: "924.35", y: "718" },
+    forks: { x: "1000.23", y: "718" },
   },
   "ratatui-skill": {
     stars: { x: "411.35", y: "1466", legacy: "M411.35 1466" },
@@ -80,26 +80,15 @@ function metricPattern(attribute, repository) {
   );
 }
 
-function ensureMetric(svg, repository, kind, metric) {
+function ensureMetric(svg, repository, kind) {
   const attribute = kind === "stars" ? "data-star-count" : "data-fork-count";
   const existing = [...svg.matchAll(metricPattern(attribute, repository))];
 
-  if (existing.length > 1) throw new Error("Duplicate " + attribute + " marker for " + repository);
-  if (existing.length === 1) return svg;
-
-  const legacyPattern = new RegExp(
-    "<path\\b(?=[^>]*\\bd=\\\"" + escapeRegExp(metric.legacy) + "[^\\\"]*\\\")[^>]*/>",
-    "g",
-  );
-  const legacy = [...svg.matchAll(legacyPattern)];
-
-  if (legacy.length !== 1) {
-    throw new Error("Expected exactly one legacy " + kind + " path for " + repository + "; found " + legacy.length);
+  if (existing.length !== 1) {
+    throw new Error("Expected exactly one " + attribute + " marker for " + repository + "; found " + existing.length);
   }
 
-  const value = kind === "stars" ? "0" : "0 forks";
-  const text = '<text ' + attribute + '="' + repository + '" x="' + metric.x + '" y="' + metric.y + '" fill="#f2f2f2" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="500">' + value + "</text>";
-  return svg.replace(legacyPattern, text);
+  return svg;
 }
 
 function updateMetric(svg, repository, kind, value) {
@@ -157,8 +146,8 @@ async function main() {
   svg = svg.replace(oldShimmer, newShimmer);
 
   for (const [repository, metrics] of Object.entries(repositories)) {
-    svg = ensureMetric(svg, repository, "stars", metrics.stars);
-    svg = ensureMetric(svg, repository, "forks", metrics.forks);
+    svg = ensureMetric(svg, repository, "stars");
+    svg = ensureMetric(svg, repository, "forks");
   }
 
   for (const [repository, item] of Object.entries(stats)) {
