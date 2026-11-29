@@ -132,8 +132,8 @@
 <g transform="translate(465,1079) scale(0.7)" fill="none" stroke="#bdbdbd" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="4.5" r="2.4"/><circle cx="18" cy="4.5" r="2.4"/><circle cx="12" cy="19.5" r="2.4"/><path d="M6 7v1.5c0 2 1.5 3 6 3s6-1 6-3V7M12 11.5v5.6"/></g>
 <text data-fork-count="pyratatui" x="488.35" y="1092.2" fill="#f5f5f5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" letter-spacing="-0.2">9 forks</text>
 </g></g></a>
-<clipPath id="clip-mew"><rect x="570" y="771" width="473" height="186" rx="13"/></clipPath>
-<clipPath id="card-mew"><rect x="561" y="762" width="491" height="352" rx="18"/></clipPath>
+<clipPath id="clip-pixl"><rect x="570" y="771" width="473" height="186" rx="13"/></clipPath>
+<clipPath id="card-pixl"><rect x="561" y="762" width="491" height="352" rx="18"/></clipPath>
 <a href="https://github.com/programmersd21/pixl"><g class="cardg"><g class="rise" style="--d:0.75s">
 <rect x="561.5" y="1136.5" width="490" height="351" rx="18" fill="#0b0b0b" stroke="#f2f2f2" stroke-opacity=".09"/>
 <g clip-path="url(#clip-pixl)">
