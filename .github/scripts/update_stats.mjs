@@ -19,8 +19,8 @@ const repositories = {
     forks: { x: "488.35", y: "1092.2", legacy: "M488.35 1092.2" },
   },
   pixl: {
-    stars: { x: "924.35", y: "718" },
-    forks: { x: "1000.23", y: "718" },
+    stars: { x: "924.35", y: "1466.2" },
+    forks: { x: "1000.23", y: "1466.2" },
   },
   "ratatui-skill": {
     stars: { x: "411.35", y: "1466", legacy: "M411.35 1466" },
